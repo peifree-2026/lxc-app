@@ -334,7 +334,7 @@ async function loadCodes(){
 async function loadMemberships(){
     var r=await fetch('/api/admin/memberships');var d=await r.json();
     var tb=document.querySelector('#mp tbody');
-    tb.innerHTML=(d.memberships||[]).map(function(m){return '<tr><td>'+m.phone+'</td><td>'+m.tier+'</td><td>'+m.expires_at+'</td><td>'+(m.created_at||'--')+'</td><td><button class="btn btn-outline" style="font-size:.7rem;padding:4px 8px" onclick="delMemberShip(\''+m.phone+'\')">删除</button></td></tr>';}).join('')||'<tr><td colspan="5">暂无</td></tr>';
+    tb.innerHTML=(d.memberships||[]).map(function(m){return '<tr><td>'+m.phone+'</td><td>'+m.tier+'</td><td>'+m.expires_at+'</td><td>'+(m.created_at||'--')+'</td><td><button class="btn btn-outline" style="font-size:.7rem;padding:4px 8px" onclick=\"delMemberShip(\\'\'+m.phone+'\\')\">删除</button></td></tr>';}).join('')||'<tr><td colspan="5">暂无</td></tr>';
 }
 async function delMemberShip(phone){
     if(!confirm('确定删除该会员记录？'))return;
